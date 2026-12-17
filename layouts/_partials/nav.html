@@ -1,6 +1,6 @@
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="{{ "/" | relLangURL }}" aria-label="{{ site.Title }} 首页">
+    <a class="brand" href="{{ "" | relURL }}" aria-label="{{ site.Title }} 首页">
       <span class="brand-dot"></span>
       <span>{{ site.Title }}</span>
       <small>Notes</small>
@@ -9,7 +9,10 @@
     <nav class="nav-links">
       {{ range site.Menus.main }}
         {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
-        <a href="{{ .URL }}"{{ if $active }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{- /* 菜单项若指向某个页面，用页面自己的相对地址，项目页（/repo/ 前缀）才不会丢前缀 */ -}}
+        {{ $url := .URL }}
+        {{ with .Page }}{{ $url = .RelPermalink }}{{ end }}
+        <a href="{{ $url }}"{{ if $active }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a>
       {{ end }}
 
       <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">

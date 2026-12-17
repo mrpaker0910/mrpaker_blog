@@ -13,7 +13,7 @@
 <section class="wrap section" style="padding-top:8px">
   {{ with site.Taxonomies.tags }}
   <div class="chips">
-    <a class="chip on" href="{{ "/posts/" | relLangURL }}">全部</a>
+    <a class="chip on" href="{{ "posts/" | relURL }}">全部</a>
     {{ range .ByCount }}
       <a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <em>{{ .Count }}</em></a>
     {{ end }}

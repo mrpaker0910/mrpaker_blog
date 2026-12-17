@@ -7,7 +7,7 @@
   <div class="article-grid{{ if $hasToc }} has-toc{{ end }}">
 
     <div class="article-main">
-      <a class="back" href="{{ "/posts/" | relLangURL }}">← 返回文章列表</a>
+      <a class="back" href="{{ "posts/" | relURL }}">← 返回文章列表</a>
 
       <div class="eyebrow">
         {{ with $terms }}{{ (index . 0).LinkTitle }}{{ else }}{{ .Section }}{{ end }}

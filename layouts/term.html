@@ -7,7 +7,7 @@
 
 <section class="wrap section" style="padding-top:8px">
   <div class="chips">
-    <a class="chip" href="{{ "/posts/" | relLangURL }}">全部文章</a>
+    <a class="chip" href="{{ "posts/" | relURL }}">全部文章</a>
     {{ range site.Taxonomies.tags.ByCount }}
       <a class="chip{{ if eq .Page.Title $.Title }} on{{ end }}" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <em>{{ .Count }}</em></a>
     {{ end }}

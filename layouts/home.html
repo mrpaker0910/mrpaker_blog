@@ -24,7 +24,7 @@
 <section class="wrap section" style="padding-top:8px">
   <div class="section-head">
     <h2>最新一篇</h2>
-    <a class="more" href="{{ "/posts/" | relLangURL }}">全部文章 →</a>
+    <a class="more" href="{{ "posts/" | relURL }}">全部文章 →</a>
   </div>
   <a class="featured" href="{{ .RelPermalink }}">
     <div class="featured-body">
@@ -46,7 +46,7 @@
 <section class="wrap section" style="padding-top:16px">
   <div class="section-head">
     <h2>最近更新</h2>
-    <a class="more" href="{{ "/posts/" | relLangURL }}">查看全部 →</a>
+    <a class="more" href="{{ "posts/" | relURL }}">查看全部 →</a>
   </div>
   <div class="post-list">
     {{ range . }}{{ partial "post-item.html" . }}{{ end }}
@@ -58,7 +58,7 @@
 <section class="wrap section" style="padding-top:8px">
   <div class="section-head">
     <h2>按标签逛逛</h2>
-    <a class="more" href="{{ "/tags/" | relLangURL }}">全部标签 →</a>
+    <a class="more" href="{{ "tags/" | relURL }}">全部标签 →</a>
   </div>
   <div class="chips">
     {{ range first 8 .ByCount }}
