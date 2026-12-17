@@ -805,7 +805,7 @@ body.sb-collapsed .main { margin-left: 72px; }
 
 .set-head {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 18px 20px; border-bottom: 1px solid var(--line);
+  padding: 15px 20px; border-bottom: 1px solid var(--line);
 }
 .set-head h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; }
 .set-close {
@@ -816,10 +816,10 @@ body.sb-collapsed .main { margin-left: 72px; }
 .set-close:hover { color: var(--text); border-color: var(--line-2); }
 .set-close svg { width: 15px; height: 15px; }
 
-.set-body { flex: 1; overflow-y: auto; padding: 4px 20px 20px; }
-.set-row { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.set-body { flex: 1; overflow-y: auto; padding: 2px 20px 14px; }
+.set-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .set-row:last-child { border-bottom: 0; }
-.set-label { margin-bottom: 10px; font-size: 13.5px; font-weight: 600; }
+.set-label { margin-bottom: 8px; font-size: 13.5px; font-weight: 600; }
 .set-label small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 400; color: var(--muted); }
 
 .seg { display: flex; gap: 4px; padding: 3px; background: var(--card-2); border-radius: 10px; }
@@ -833,8 +833,8 @@ body.sb-collapsed .main { margin-left: 72px; }
 .seg button.on { background: var(--seg-on); color: var(--text); font-weight: 600; }
 
 .set-foot {
-  display: flex; flex-direction: column; gap: 10px;
-  padding: 16px 20px 22px; border-top: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 14px 20px 18px; border-top: 1px solid var(--line);
 }
 .set-note { margin: 0; font-size: 11px; line-height: 1.6; color: var(--muted); }
 body.set-open { overflow: hidden; }
