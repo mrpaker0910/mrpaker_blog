@@ -45,11 +45,11 @@ summaryLength = 80
 # ---------- 评论：giscus（数据存在 GitHub Discussions）----------
 # 四个值去 https://giscus.app/zh-CN 选好仓库后自动生成，填进来并把 enabled 改成 true
 [params.giscus]
-  enabled = false
+  enabled = true
   repo = "mrpaker0910/mrpaker_blog"
-  repoId = ""
+  repoId = "R_kgDOWWsLpg"
   category = "Announcements"
-  categoryId = ""
+  categoryId = "DIC_kwDOWWsLps4DNrvV"
   mapping = "pathname"
   theme = "transparent_dark"
 
