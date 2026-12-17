@@ -152,10 +152,26 @@ git push
 
 ### 换成自己的域名
 
-1. 在 `static/` 下新建 `CNAME` 文件，内容写一行域名，例如 `blog.example.com`（不要带 `https://`）。
-2. 域名 DNS 加一条 CNAME 记录，指向 `mrpaker0910.github.io`。
-3. 把 `hugo.toml` 里的 `baseURL` 改成 `https://blog.example.com/`。
-4. 推到 GitHub，然后在 Settings → Pages 里勾上 `Enforce HTTPS`。
+顺序很重要：**先加 DNS 解析，再在 GitHub 填域名**，否则校验会失败。
+
+1. **加解析**（在域名商的控制台，比如阿里云/腾讯云/Cloudflare）：
+
+   | 你想用的地址 | 记录类型 | 主机记录 | 记录值 |
+   | --- | --- | --- | --- |
+   | `blog.example.com`（子域） | CNAME | `blog` | `mrpaker0910.github.io` |
+   | `example.com`（主域） | A | `@` | `185.199.108.153`<br>`185.199.109.153`<br>`185.199.110.153`<br>`185.199.111.153` |
+   | `example.com`（主域，IPv6） | AAAA | `@` | `2606:50c0:8000::153`<br>`2606:50c0:8001::153`<br>`2606:50c0:8002::153`<br>`2606:50c0:8003::153` |
+
+   建议子域（`blog.example.com`）最省事：只要一条 CNAME，也不影响主域上别的服务。
+
+2. **在 GitHub 填域名**：仓库 Settings → Pages → Custom domain 输入域名 → Save。
+   本项目用 Actions 发布，**不需要**在仓库里放 `CNAME` 文件（那是「从分支发布」才用的），填完设置就行。
+
+3. **改 `baseURL`**：`hugo.toml` 里改成 `https://blog.example.com/`，否则 RSS、站点地图里的链接还指向 `github.io`。改完推一次。
+
+4. **开 HTTPS**：DNS 校验通过（几分钟到几小时）后，Settings → Pages 里勾上 `Enforce HTTPS`。证书由 GitHub 自动签发，通常十几分钟内生效。
+
+5. 绑定成功后，原来的 `mrpaker0910.github.io/mrpaker_blog/` 会自动跳转到新域名。
 
 ### 换别的托管
 
