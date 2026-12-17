@@ -134,18 +134,34 @@ CSS 会被 Hugo 压缩并加上指纹（防止浏览器读到旧缓存），不�
 
 ## 六、部署上线
 
-构建产物是纯静态文件，扔哪都行。免费方案：
+**当前已经在用 GitHub Pages 自动部署**，每次 `git push` 到 `main` 就会自动构建上线，大约一分钟。
 
-| 平台 | 做法 |
-| --- | --- |
-| **Cloudflare Pages** | 连 Git 仓库，构建命令 `hugo --minify`，输出目录 `public`；环境变量加 `HUGO_VERSION=0.172.3` |
-| **Vercel** | 同上，框架选 Hugo |
-| **GitHub Pages** | 用官方 Hugo Action，push 到 main 自动构建发布 |
-| **国内访问为主** | 需要国内主机或对象存储 + CDN，域名要备案，这一步绕不过去 |
+- 线上地址：<https://mrpaker0910.github.io/mrpaker_blog/>
+- 工作流：`.github/workflows/hugo.yml`（构建 → 上传 → 发布两个 job）
+- Pages 来源：仓库 Settings → Pages → Source = **GitHub Actions**（只需设置一次）
 
-只有 `public/` 目录需要上传，其余都是源文件。
+日常发布只有三步：
 
-上线前记得把 `hugo.toml` 里的 `baseURL` 改成真实域名，否则 RSS 和站点地图里的链接会指向 `example.com`。
+```bash
+git add -A
+git commit -m "新增文章：xxx"
+git push
+```
+
+进度和日志在仓库的 **Actions** 标签里看。
+
+### 换成自己的域名
+
+1. 在 `static/` 下新建 `CNAME` 文件，内容写一行域名，例如 `blog.example.com`（不要带 `https://`）。
+2. 域名 DNS 加一条 CNAME 记录，指向 `mrpaker0910.github.io`。
+3. 把 `hugo.toml` 里的 `baseURL` 改成 `https://blog.example.com/`。
+4. 推到 GitHub，然后在 Settings → Pages 里勾上 `Enforce HTTPS`。
+
+### 换别的托管
+
+产物是纯静态文件，`hugo --minify` 生成的 `public/` 目录扔哪都能跑。Cloudflare Pages / Vercel 的做法是在平台里连这个 Git 仓库，构建命令 `hugo --minify`，输出目录 `public`，再补一个环境变量 `HUGO_VERSION=0.172.3`。
+
+国内访问为主的话需要国内主机或对象存储 + CDN，域名要备案，这一步绕不过去。
 
 ---
 
