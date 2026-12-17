@@ -89,6 +89,7 @@ content:
             - dev
             - debug
             - notes
+            - security
 
       - name: tags
         label: 标签
