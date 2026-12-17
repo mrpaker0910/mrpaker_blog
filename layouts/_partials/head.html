@@ -19,10 +19,12 @@
 {{ if .IsPage }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
 <meta name="twitter:card" content="summary">
 
-{{- /* 图标：和侧栏头像一致的底色方块 + 首字，图片在 static/ 下 */ -}}
-<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32.png" | relURL }}">
-<link rel="icon" type="image/png" sizes="512x512" href="{{ "favicon-512.png" | relURL }}">
-<link rel="apple-touch-icon" href="{{ "favicon-180.png" | relURL }}">
+{{- /* 图标：换图时把下面的 v= 数字加一，浏览器才会重新请求，否则 favicon 缓存能顶好几天 */ -}}
+{{- $v := "3" -}}
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32.png" | relURL }}?v={{ $v }}">
+<link rel="icon" type="image/png" sizes="512x512" href="{{ "favicon-512.png" | relURL }}?v={{ $v }}">
+<link rel="shortcut icon" href="{{ "favicon-32.png" | relURL }}?v={{ $v }}">
+<link rel="apple-touch-icon" href="{{ "favicon-180.png" | relURL }}?v={{ $v }}">
 
 {{- /* 先定主题和显示偏好再渲染，避免闪一下 */ -}}
 <script>
