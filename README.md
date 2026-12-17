@@ -163,7 +163,7 @@ content/posts/我的新文章/
 
 ```toml
 baseURL = "https://example.com/"   # 上线前换成你的域名，末尾要有斜杠
-title = "石昌伟"                    # 左上角侧栏里的名字
+title = "Mrpaker"                    # 左上角侧栏里的名字
 ```
 
 `[params]` 里是模板用到的信息：
