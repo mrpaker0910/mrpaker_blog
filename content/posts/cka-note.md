@@ -1583,7 +1583,11 @@ cgroup on /sys/fs/cgroup/perf_event type cgroup (rw,nosuid,nodev,noexec,relatime
 
 ## 7\. Kubernetes架构介绍
 
+![Kubernetes 组件详解思维导图：从安装、资源清单、控制器，到服务发现、存储、调度、安全与 Helm，是整份笔记的知识地图](/images/cka-mindmap-components.jpg "点开可看原图")
+
 ### 7\.1 Kubernetes架构
+
+![Kubernetes 架构思维导图：发展历史、公有云类型、资源管理器对比与 master/node 组件结构](/images/cka-mindmap-arch.jpg "点开可看原图")
 
 #### Lab23. 集群安装
 
