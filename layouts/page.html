@@ -36,6 +36,8 @@
 
   <div class="endmark">全文完</div>
 
+  {{ partial "comments.html" . }}
+
   <nav class="post-nav">
     {{ with .PrevInSection }}
       <a href="{{ .RelPermalink }}">

@@ -12,12 +12,23 @@
   try { saved = localStorage.getItem('blog-theme'); } catch (e) {}
   root.setAttribute('data-theme', saved || 'dark');
 
+  /* 评论框跟着站点主题走（giscus 在 iframe 里，只能 postMessage） */
+  function syncGiscus(t) {
+    var f = document.querySelector('iframe.giscus-frame');
+    if (!f || !f.contentWindow) return;
+    f.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: t === 'light' ? 'light' : 'transparent_dark' } } },
+      'https://giscus.app'
+    );
+  }
+
   var themeBtn = $('#themeBtn');
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('blog-theme', next); } catch (e) {}
+      syncGiscus(next);
     });
   }
 

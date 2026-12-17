@@ -1,0 +1,25 @@
+{{- /* giscus 评论：参数在 hugo.toml 的 [params.giscus]，四项缺一不渲染 */ -}}
+{{- $g := site.Params.giscus -}}
+{{- if and $g $g.enabled $g.repo $g.repoId $g.categoryId -}}
+<section class="comments" id="comments">
+  <p class="cm-title">评论<span class="cm-hint">用 GitHub 账号登录后发言</span></p>
+  <div class="cm-box">
+    <script src="https://giscus.app/client.js"
+      data-repo="{{ $g.repo }}"
+      data-repo-id="{{ $g.repoId }}"
+      data-category="{{ $g.category }}"
+      data-category-id="{{ $g.categoryId }}"
+      data-mapping="{{ $g.mapping | default "pathname" }}"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="{{ $g.theme | default "transparent_dark" }}"
+      data-lang="zh-CN"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </div>
+</section>
+{{- end -}}

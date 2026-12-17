@@ -42,6 +42,17 @@ summaryLength = 80
   github = "https://github.com/mrpaker0910"
   twitter = ""
 
+# ---------- 评论：giscus（数据存在 GitHub Discussions）----------
+# 四个值去 https://giscus.app/zh-CN 选好仓库后自动生成，填进来并把 enabled 改成 true
+[params.giscus]
+  enabled = false
+  repo = "mrpaker0910/mrpaker_blog"
+  repoId = ""
+  category = "Announcements"
+  categoryId = ""
+  mapping = "pathname"
+  theme = "transparent_dark"
+
 # ---------- 分类 ----------
 [taxonomies]
   tag = "tags"
