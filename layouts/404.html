@@ -1,8 +1,11 @@
 {{ define "main" }}
-<section class="wrap nf fade">
-  <h1>404</h1>
-  <p>这一页不存在。可能是链接拼错了，或者文章被删掉了。</p>
-  <a class="chip" href="{{ "" | relURL }}">回到首页</a>
-  <a class="chip" href="{{ "posts/" | relURL }}">看看文章</a>
+<section class="nf">
+  <p class="nf-code">404</p>
+  <h1>这一页不在了</h1>
+  <p class="dim">可能是链接过期，也可能是我把它删了。</p>
+  <p class="nf-actions">
+    <a class="ghost on" href="{{ "" | relURL }}">回首页</a>
+    <a class="ghost" href="{{ "posts/" | relURL }}">看看文章</a>
+  </p>
 </section>
 {{ end }}

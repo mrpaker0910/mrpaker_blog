@@ -17,6 +17,10 @@ summaryLength = 80
 [pagination]
   pagerSize = 8
 
+# 首页额外输出一份 JSON，给前端搜索用
+[outputs]
+  home = ["HTML", "JSON"]
+
 # ---------- 站点参数：模板里用 site.Params.xxx 取 ----------
 [params]
   author = "石昌伟"
@@ -24,22 +28,19 @@ summaryLength = 80
   description = "技术上的具体问题、手边在用的工具，和一些没什么用的观察。"
   location = "贵阳"
   role = "白天写代码，晚上写点东西"
-  # 关于页头像里的那个字
+  # 侧栏/头像里的那个字
   avatarText = "石"
   since = 2026
   email = "hi@example.com"
 
-  # 首页大标题三行：前两行换行，第三行是强调色
-  heroLine1 = "记录那些"
-  heroLine2 = "值得写下来的"
-  heroAccent = "东西"
+  # 首页大标题与副标题（content/_index.md 里可以覆盖）
+  heroTitle = "今天想读点什么？"
+  heroSub = "独立开发、工程实践与技术随笔。"
+  searchPlaceholder = "搜索文章、主题或关键词"
+
   # 留空则不显示对应链接
   github = ""
   twitter = ""
-
-[params.home]
-  # 首页「最近更新」列几篇（不含精选那篇）
-  recentCount = 3
 
 # ---------- 分类 ----------
 [taxonomies]
@@ -69,22 +70,4 @@ summaryLength = 80
     ordered = false
 
 # ---------- 导航 ----------
-[[menus.main]]
-  name = "首页"
-  pageRef = "/"
-  weight = 10
-
-[[menus.main]]
-  name = "文章"
-  pageRef = "/posts"
-  weight = 20
-
-[[menus.main]]
-  name = "标签"
-  pageRef = "/tags"
-  weight = 30
-
-[[menus.main]]
-  name = "关于"
-  pageRef = "/about"
-  weight = 40
+# 左侧栏的链接是写死的，改它请编辑 layouts/_partials/sidebar.html

@@ -1,0 +1,28 @@
+<header class="topbar">
+  <button class="tb-btn tb-burger" id="sbOpen" type="button" aria-label="打开导航">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+
+  <div class="tb-crumb">
+    {{- if .IsHome -}}
+      首页
+    {{- else if eq .Kind "section" -}}
+      {{ .Title }}
+    {{- else if in (slice "taxonomy" "term") .Kind -}}
+      标签
+    {{- else -}}
+      {{ .Title }}
+    {{- end -}}
+  </div>
+
+  <div class="tb-actions">
+    <button class="tb-btn" type="button" data-search-open aria-label="搜索文章" title="搜索（/）">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <kbd>/</kbd>
+    </button>
+
+    <button class="tb-btn" id="themeBtn" type="button" aria-label="切换深浅色" title="切换深浅色">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path class="ico-sun" d="M12 4.2v-1M12 20.8v-1M4.2 12h-1M20.8 12h-1M6.5 6.5 5.8 5.8M18.2 18.2l-.7-.7M17.5 6.5l.7-.7M5.8 18.2l.7-.7"/><circle cx="12" cy="12" r="3.8"/></svg>
+    </button>
+  </div>
+</header>

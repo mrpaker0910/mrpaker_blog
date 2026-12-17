@@ -1,29 +1,25 @@
 {{ define "main" }}
-{{- $pages := .Pages -}}
-<section class="wrap page-head fade">
-  <div class="eyebrow">Archive · 文章</div>
+{{- $pages := .Paginator.Pages -}}
+<section class="page-head">
+  <p class="eyebrow">Archive</p>
   <h1>{{ .Title }}</h1>
-  {{ with .Content }}
-    <div class="lead">{{ . }}</div>
-  {{ else }}
-    <p>共 {{ len $pages }} 篇，按时间倒序排列。</p>
-  {{ end }}
+  <p class="ph-sub">共 {{ len .Pages }} 篇，按时间倒序排列。</p>
 </section>
 
-<section class="wrap section" style="padding-top:8px">
-  {{ with site.Taxonomies.tags }}
-  <div class="chips">
-    <a class="chip on" href="{{ "posts/" | relURL }}">全部</a>
-    {{ range .ByCount }}
-      <a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <em>{{ .Count }}</em></a>
-    {{ end }}
-  </div>
-  {{ end }}
+{{ with site.Taxonomies.tags }}
+<div class="chips">
+  <a class="chip on" href="{{ "posts/" | relURL }}">全部</a>
+  {{ range .ByCount }}<a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <em>{{ .Count }}</em></a>{{ end }}
+</div>
+{{ end }}
 
-  <div class="post-list">
-    {{ range .Paginator.Pages }}{{ partial "post-item.html" . }}{{ end }}
-  </div>
+{{ if $pages }}
+<div class="grid">
+  {{ range $i, $p := $pages }}{{ partial "post-card.html" (dict "p" $p "i" $i) }}{{ end }}
+</div>
+{{ else }}
+<div class="empty-state"><p>这里还没有文章。</p></div>
+{{ end }}
 
-  {{ partial "pagination.html" . }}
-</section>
+{{ partial "pagination.html" . }}
 {{ end }}

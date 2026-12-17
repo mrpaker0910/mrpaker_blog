@@ -53,6 +53,8 @@ description = ""
 | `draft` | `true` 时只在 `hugo server -D` 里可见，不会被构建 |
 | `tags` | 标签数组，会自动生成 `/tags/标签名/` 页面和筛选入口 |
 | `description` | 列表页摘要，也用作 SEO 描述；不填则自动截取正文前段 |
+| `cover` | 可选。卡片封面图，写 `/images/foo.jpg` 或站外完整地址；不填则用标题首字生成渐变色块 |
+| `featured` | 可选。`true` 时这张卡片排在「推荐」标签的第一位，并且优先成为首页大卡 |
 
 正文就是普通 Markdown：
 
@@ -126,36 +128,49 @@ content/posts/我的新文章/
 
 ```toml
 baseURL = "https://example.com/"   # 上线前换成你的域名，末尾要有斜杠
-title = "石昌伟"                    # 导航栏左边的名字
+title = "石昌伟"                    # 左上角侧栏里的名字
 ```
 
 `[params]` 里是模板用到的信息：
 
 | 参数 | 位置 |
 | --- | --- |
-| `author` / `location` / `role` | 关于页的名字和一行简介 |
-| `avatarText` | 关于页圆形头像里的那个字 |
-| `description` | 首页副标题、以及各页的默认 SEO 描述 |
-| `heroLine1` / `heroLine2` / `heroAccent` | 首页大标题的三段（第三段是红色） |
-| `email` / `github` | 页脚链接，留空则不显示 |
-| `since` | 页脚版权起始年份 |
+| `author` / `location` / `role` | 关于页的名字和一行简介；`role` 也用在首页「关于我」小卡上 |
+| `avatarText` | 侧栏方形 Logo 和关于页头像里的那个字 |
+| `description` | 站点默认 SEO 描述 |
+| `since` | 版权起始年份（和当前年份相同就只显示一个年份） |
+| `email` | 侧栏「写信给我」和页脚「邮箱」，留空则不显示 |
+| `github` | 侧栏「GitHub」，留空则不显示 |
 
-导航菜单在文件底部的 `[[menus.main]]`，加一条就多一个入口。
+**首页大标题、副标题、搜索框提示语**不在这里，在 `content/_index.md` 的 front matter 里：
+
+```toml
+heroTitle = "今天想读点什么？"
+heroSub = "独立开发、工程实践与技术随笔。"
+description = "……"
+```
+
+放在那里是因为要能在 Pages CMS 的「首页」里直接改。`hugo.toml` 里同名参数只是兜底默认值。
+
+侧栏导航是硬编码的，要加/删入口就编辑 `layouts/_partials/sidebar.html`。
 
 ---
 
 ## 五、改样式
 
-`assets/css/main.css` 最上面 20 行是配色和字体变量，改这几个值整站就换风格：
+整站是深色卡片风格，浅色只是次要选项。`assets/css/main.css` 最上面两段是配色变量，改这几个值整站就换风格：
 
 ```css
---paper: #faf8f4;   /* 背景 */
---ink: #1b1a17;     /* 正文颜色 */
---accent: #a8422b;  /* 强调色（标题里的红、链接、按钮） */
---serif: ...;       /* 标题字体 */
+--bg: #0a0a0b;        /* 页面底色 */
+--card: #141418;      /* 卡片底色 */
+--text: #ecebe5;      /* 正文颜色 */
+--accent: #d9543c;    /* 强调色（标签、链接、高亮） */
+--serif: ...;         /* 大标题字体 */
+--sb-w: 262px;        /* 左侧栏宽度 */
 ```
 
-深色模式在 `[data-theme="dark"]` 那段，改对应几个值就行。
+浅色模式在 `[data-theme="light"]` 那段，改对应几个值就行。顶栏右上角的按钮切换，**默认深色**，手动切过一次就记住选择。
+卡片没有封面时用的 6 套渐变色板在「封面色板」那段（`.card-cover[data-c="0"]` 到 `data-c="5"`），按文章顺序轮着取。
 CSS 会被 Hugo 压缩并加上指纹（防止浏览器读到旧缓存），不用手动处理。
 
 ---
@@ -213,33 +228,51 @@ git push
 
 ```
 hugo-blog/
-├── hugo.toml                 # 站点配置：域名、标题、菜单、参数
+├── hugo.toml                 # 站点配置：域名、标题、参数、输出格式
+├── .pages.yml                # Pages CMS 的浏览器编辑界面配置
 ├── archetypes/default.md     # 新建文章的模板（front matter 长这样）
 ├── content/
-│   ├── _index.md             # 首页（内容不用管，模板里写死了布局）
+│   ├── _index.md             # 首页文案（大标题/副标题，可在 CMS 里改）
 │   ├── about.md              # 关于页
+│   ├── friends.md            # 友链页
 │   └── posts/
 │       ├── _index.md         # 文章列表页
 │       └── *.md              # 文章，一篇一个文件
 ├── layouts/
-│   ├── baseof.html           # 全站骨架：head + 导航 + 主体 + 页脚
-│   ├── home.html             # 首页
-│   ├── section.html          # 文章列表（含分页、标签筛选）
+│   ├── baseof.html           # 全站骨架：侧栏 + 顶栏 + 主体 + 页脚 + 搜索浮层
+│   ├── home.html             # 首页：大标题 / 特色卡 / 文章网格
+│   ├── section.html          # 文章列表（含分页）
 │   ├── page.html             # 文章详情（含目录、上一篇/下一篇）
 │   ├── taxonomy.html         # 所有标签
 │   ├── term.html             # 单个标签下的文章
 │   ├── about/page.html       # 关于页
+│   ├── friends/page.html     # 友链页
+│   ├── index.json            # 全站文章索引，给前端搜索用
 │   ├── 404.html              # 404
-│   └── _partials/            # 可复用片段：head、导航、页脚、列表项、分页、阅读时长
+│   └── _partials/            # 侧栏、顶栏、文章卡片、页脚、阅读时长、分页……
+├── static/
+│   └── images/               # 网站图片
 ├── assets/
 │   ├── css/main.css          # 全站样式
-│   └── js/main.js            # 深浅色、阅读进度、代码复制、目录高亮
+│   └── js/main.js            # 主题切换、搜索、推荐/最新排序、目录高亮
 └── public/                   # 构建产物（已加入 .gitignore）
 ```
 
 ---
 
 ## 八、常见问题
+
+**卡片封面怎么换成图片？**
+在文章 front matter 里加 `cover = "/images/foo.jpg"`（图先传到 `static/images/`）。不填就用标题首字 + 渐变色块，没有图片也不会难看。
+
+**「推荐」和「最新」有什么区别？**
+「推荐」把 `featured = true` 的文章排前面，其余按时间倒序；「最新」纯按时间倒序。没标 `featured` 时两个列表看起来一样。
+
+**搜索是怎么实现的？**
+静态站没有后端。构建时首页额外输出一份 `index.json`（标题、标签、摘要、正文），前端按关键词打分排序。文章多了以后这个文件会变大，几百篇以内不用担心。
+
+**首页大标题在哪改？**
+`content/_index.md` 的 front matter，或者在 Pages CMS 的「首页」里改。
 
 **文章写了但列表里没有？**
 看 `draft` 是不是还是 `true`，以及 `date` 是不是未来时间（Hugo 默认不构建未来日期的文章）。
@@ -252,3 +285,21 @@ hugo-blog/
 
 **想加评论？**
 静态站没有后端，接 giscus（基于 GitHub Discussions）最省事：在 `layouts/page.html` 的「全文完」后面加一段它的 `<script>` 即可。
+
+---
+
+## 九、这个站能做什么、不能做什么
+
+参考的那类站点（带聊天室、留言板、登录后台）是跑着数据库的全栈程序。这个站是纯静态的，能力边界如下：
+
+| 想要的功能 | 这个站的情况 |
+| --- | --- |
+| 写文章、改文案 | 有。Pages CMS 在浏览器里改，保存就发布 |
+| 搜索、标签、RSS、深浅色 | 有，纯前端实现 |
+| 留言板 / 评论 | 需要接第三方，giscus（基于 GitHub Discussions）是最省事的一种，见上 |
+| 聊天室 | **没有**。需要长连接服务和数据库，静态站做不了 |
+| 管理后台 / 登录 | 没有后台。Pages CMS 就是替代品，用 GitHub 账号登录 |
+| 网址导航 | 可以做，但得自己加一页 + 一个数据文件，目前没建 |
+| 赞赏码 | 没做，需要的话在文章底部放张收款图就行 |
+
+要真的上聊天室和会员系统，就得换成 WordPress、Halo 这类带后端的程序，那需要一台服务器和数据库，不再是一年零成本的静态站。

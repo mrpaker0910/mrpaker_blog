@@ -1,20 +1,18 @@
 {{ define "main" }}
-<section class="wrap page-head fade">
-  <div class="eyebrow">Tag · 标签</div>
-  <h1>#{{ .Title }}</h1>
-  <p>这个标签下共有 {{ len .Pages }} 篇文章。</p>
+<section class="page-head">
+  <p class="eyebrow">Tag</p>
+  <h1>{{ .Title }}</h1>
+  <p class="ph-sub">共 {{ len .Pages }} 篇文章</p>
 </section>
 
-<section class="wrap section" style="padding-top:8px">
-  <div class="chips">
-    <a class="chip" href="{{ "posts/" | relURL }}">全部文章</a>
-    {{ range site.Taxonomies.tags.ByCount }}
-      <a class="chip{{ if eq .Page.Title $.Title }} on{{ end }}" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <em>{{ .Count }}</em></a>
-    {{ end }}
-  </div>
+<div class="chips">
+  <a class="chip" href="{{ "tags/" | relURL }}">全部标签</a>
+  {{ range site.Taxonomies.tags.ByCount }}
+    <a class="chip{{ if eq .Page.Title $.Title }} on{{ end }}" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <em>{{ .Count }}</em></a>
+  {{ end }}
+</div>
 
-  <div class="post-list">
-    {{ range .Pages }}{{ partial "post-item.html" . }}{{ end }}
-  </div>
-</section>
+<div class="grid">
+  {{ range $i, $p := .Pages }}{{ partial "post-card.html" (dict "p" $p "i" $i) }}{{ end }}
+</div>
 {{ end }}

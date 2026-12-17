@@ -1,0 +1,23 @@
+{{- $p := .p -}}
+{{- $i := .i | default 0 -}}
+{{- $cover := $p.Params.cover -}}
+{{- $c := mod $i 6 -}}
+<a class="card" href="{{ $p.RelPermalink }}" data-date="{{ $p.Date.Unix }}" data-featured="{{ if $p.Params.featured }}1{{ else }}0{{ end }}">
+  <div class="card-cover" data-c="{{ $c }}">
+    {{ if $cover }}
+      <img src="{{ strings.TrimPrefix "/" $cover | relURL }}" alt="" loading="lazy">
+    {{ else }}
+      <span class="cc-letter">{{ substr $p.Title 0 1 }}</span>
+      <span class="cc-cat">{{ with $p.Params.tags }}{{ index . 0 }}{{ else }}文章{{ end }}</span>
+    {{ end }}
+  </div>
+  <div class="card-body">
+    <h3>{{ $p.Title }}</h3>
+    <p>{{ with $p.Description }}{{ . }}{{ else }}{{ $p.Summary | plainify | truncate 80 }}{{ end }}</p>
+  </div>
+  <div class="card-foot">
+    <span>{{ $p.Date.Format "2006.01.02" }}</span>
+    <span class="cf-dot"></span>
+    <span>{{ partial "reading-time.html" $p | strings.TrimSpace }}</span>
+  </div>
+</a>

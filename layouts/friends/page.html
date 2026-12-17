@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="page-head">
+  <p class="eyebrow">Friends</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="ph-sub">{{ . }}</p>{{ end }}
+</section>
+
+<div class="about-body">
+  <div class="prose">{{ .Content }}</div>
+</div>
+{{ end }}

@@ -26,29 +26,20 @@ content:
     path: content/_index.md
     format: toml-frontmatter
     fields:
-      - name: heroLine1
-        label: 大标题第一行
+      - name: heroTitle
+        label: 首页大标题
         type: string
+        description: 首页最上面那行大字，例如「今天想读点什么？」。
 
-      - name: heroLine2
-        label: 大标题第二行
-        type: string
-
-      - name: heroAccent
-        label: 大标题第三行
-        type: string
-        description: 这几个字用强调色（红）显示，后面会自动补一个句号。
-
-      - name: description
+      - name: heroSub
         label: 副标题
         type: text
-        description: 大标题下面那一行小字，同时作为首页的搜索引擎描述。
+        description: 大标题下面那行小字，一句话说清这个站在写什么。
 
-      - name: recentCount
-        label: 最近更新条数
-        type: number
-        default: 3
-        description: 「最近更新」列表显示几篇，不含上面置顶的最新一篇。
+      - name: description
+        label: 站点描述
+        type: text
+        description: 主页的搜索引擎描述，也作为全站默认描述。
 
   # ---------- 文章 ----------
   - name: posts
@@ -97,6 +88,17 @@ content:
         type: boolean
         default: false
         description: 勾选后只留在仓库里，不会发布到线上。
+
+      - name: cover
+        label: 封面图
+        type: image
+        description: 列表卡片顶部的大图。留空则自动生成一张带首字的色块封面。
+
+      - name: featured
+        label: 推荐到首页
+        type: boolean
+        default: false
+        description: 勾选后优先出现在首页「推荐」里，并作为首页大卡片。
 
       - name: body
         label: 正文

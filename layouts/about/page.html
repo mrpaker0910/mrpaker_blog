@@ -1,5 +1,5 @@
 {{ define "main" }}
-<section class="wrap about-hero fade">
+<section class="about-head">
   <div class="avatar">{{ site.Params.avatarText | default "我" }}</div>
   <div>
     <h1>{{ site.Params.author }}</h1>
@@ -7,7 +7,7 @@
   </div>
 </section>
 
-<section class="wrap about-body fade">
+<div class="about-body">
   <div class="prose">{{ .Content }}</div>
-</section>
+</div>
 {{ end }}

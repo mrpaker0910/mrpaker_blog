@@ -1,12 +1,9 @@
 <footer class="site-foot">
-  <div class="wrap foot-inner">
-    <p>© {{ if eq site.Params.since now.Year }}{{ now.Year }}{{ else }}{{ site.Params.since }}–{{ now.Year }}{{ end }} {{ site.Params.author }} · 用 Hugo 与纯 CSS 写成，没有后台</p>
-    <div class="foot-links">
-      <a href="{{ "posts/" | relURL }}">全部文章</a>
-      <a href="{{ "tags/" | relURL }}">标签</a>
-      {{ with site.Params.email }}<a href="mailto:{{ . }}">邮箱</a>{{ end }}
-      {{ with site.Params.github }}<a href="https://github.com/{{ . }}" target="_blank" rel="noopener me">GitHub</a>{{ end }}
-      <a href="{{ "index.xml" | relLangURL }}">RSS</a>
-    </div>
+  <p>© {{ if eq site.Params.since now.Year }}{{ now.Year }}{{ else }}{{ site.Params.since }}–{{ now.Year }}{{ end }} {{ site.Params.author }} · 用 Hugo 写成，没有后台</p>
+  <div class="foot-links">
+    <a href="{{ "posts/" | relURL }}">全部文章</a>
+    <a href="{{ "tags/" | relURL }}">标签</a>
+    {{ with site.Params.email }}<a href="mailto:{{ . }}">邮箱</a>{{ end }}
+    <a href="{{ "index.xml" | relURL }}">RSS</a>
   </div>
 </footer>
