@@ -3,6 +3,7 @@ title = "kingbase sys_rman 备份及恢复"
 date = 2026-12-17T14:46:00+08:00
 slug = "kingbase-sys-rman"
 description = "sys_rman 是 KingbaseES 的物理备份还原工具：四种备份类型的取舍、备份与还原的完整步骤，以及常用命令速查。"
+categories = ["database"]
 tags = ["Kingbase", "数据库", "备份恢复"]
 draft = false
 +++

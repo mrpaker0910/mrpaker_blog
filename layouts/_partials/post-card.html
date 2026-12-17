@@ -8,7 +8,7 @@
       <img src="{{ strings.TrimPrefix "/" $cover | relURL }}" alt="" loading="lazy">
     {{ else }}
       <span class="cc-letter">{{ substr $p.Title 0 1 }}</span>
-      <span class="cc-cat">{{ with $p.Params.tags }}{{ index . 0 }}{{ else }}文章{{ end }}</span>
+      <span class="cc-cat">{{ with $p.Params.categories }}{{ (partial "smeta.html" (index . 0)).name }}{{ else }}{{ with $p.Params.tags }}{{ index . 0 }}{{ else }}文章{{ end }}{{ end }}</span>
     {{ end }}
   </div>
   <div class="card-body">

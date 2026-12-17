@@ -1,10 +1,51 @@
 {{ define "main" }}
+{{- $isCat := eq .Data.Plural "categories" -}}
 <section class="page-head">
-  <p class="eyebrow">Tags</p>
-  <h1>{{ .Title }}</h1>
-  <p class="ph-sub">共 {{ len .Pages }} 个标签，按文章数排序。</p>
+  <p class="eyebrow">{{ if $isCat }}Sections{{ else }}Tags{{ end }}</p>
+  <h1>{{ if $isCat }}板块{{ else }}{{ .Title }}{{ end }}</h1>
+  <p class="ph-sub">
+    {{- if $isCat -}}
+      文章按板块归类，每篇只归一个。板块的增减和文案改 <code>data/sections.yaml</code>。
+    {{- else -}}
+      共 {{ len .Pages }} 个标签，是横跨板块的关键词。
+    {{- end -}}
+  </p>
 </section>
 
+{{ if $isCat }}
+<section class="cat-grid">
+  {{ range hugo.Data.sections }}
+    {{ $s := . }}
+    {{ $t := index site.Taxonomies.categories $s.key }}
+    {{ if $t }}
+    <a class="cat-card" href="{{ $t.Page.RelPermalink }}">
+      <span class="cc-top"><span class="cp-dot" data-c="{{ $s.c }}"></span><h3>{{ $s.name }}</h3></span>
+      {{ with $s.desc }}<p>{{ . }}</p>{{ end }}
+      <span class="cc-n">{{ $t.Count }} 篇文章 →</span>
+    </a>
+    {{ else }}
+    <div class="cat-card is-empty">
+      <span class="cc-top"><span class="cp-dot" data-c="{{ $s.c }}"></span><h3>{{ $s.name }}</h3></span>
+      {{ with $s.desc }}<p>{{ . }}</p>{{ end }}
+      <span class="cc-n">还没写文章</span>
+    </div>
+    {{ end }}
+  {{ end }}
+  {{/* 没在 sections.yaml 里登记过的板块也照原样显示 */}}
+  {{ range .Pages }}
+    {{ $t := .Data.Term }}
+    {{ $known := false }}
+    {{ range hugo.Data.sections }}{{ if eq .key $t }}{{ $known = true }}{{ end }}{{ end }}
+    {{ if not $known }}
+    <a class="cat-card" href="{{ .RelPermalink }}">
+      <span class="cc-top"><span class="cp-dot" data-c="5"></span><h3>{{ .LinkTitle }}</h3></span>
+      <p>这个板块还没在 data/sections.yaml 里写简介。</p>
+      <span class="cc-n">{{ len .Pages }} 篇文章 →</span>
+    </a>
+    {{ end }}
+  {{ end }}
+</section>
+{{ else }}
 <section class="tag-cloud">
   {{ range .Pages.ByTitle }}
     <a class="tag-card" href="{{ .RelPermalink }}">
@@ -13,4 +54,5 @@
     </a>
   {{ end }}
 </section>
+{{ end }}
 {{ end }}

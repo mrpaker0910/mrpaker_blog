@@ -1,14 +1,29 @@
 {{ define "main" }}
+{{- $isCat := eq .Data.Plural "categories" -}}
+{{- $s := partial "smeta.html" .Data.Term -}}
 <section class="page-head">
-  <p class="eyebrow">Tag</p>
-  <h1>{{ .Title }}</h1>
-  <p class="ph-sub">共 {{ len .Pages }} 篇文章</p>
+  <p class="eyebrow">{{ if $isCat }}Section{{ else }}Tag{{ end }}</p>
+  <h1>{{ if $isCat }}{{ $s.name }}{{ else }}{{ .Title }}{{ end }}</h1>
+  <p class="ph-sub">
+    {{- if $isCat }}{{ with $s.desc }}{{ . }} · {{ end }}{{ end -}}
+    共 {{ len .Pages }} 篇文章
+  </p>
 </section>
 
 <div class="chips">
-  <a class="chip" href="{{ "tags/" | relURL }}">全部标签</a>
-  {{ range site.Taxonomies.tags.ByCount }}
-    <a class="chip{{ if eq .Page.Title $.Title }} on{{ end }}" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <em>{{ .Count }}</em></a>
+  {{ if $isCat }}
+    <a class="chip" href="{{ "categories/" | relURL }}">全部板块</a>
+    {{ range hugo.Data.sections }}
+      {{ $sec := . }}
+      {{ with index site.Taxonomies.categories $sec.key }}
+      <a class="chip{{ if eq (lower $.Data.Term) (lower $sec.key) }} on{{ end }}" href="{{ .Page.RelPermalink }}">{{ $sec.name }} <em>{{ .Count }}</em></a>
+      {{ end }}
+    {{ end }}
+  {{ else }}
+    <a class="chip" href="{{ "tags/" | relURL }}">全部标签</a>
+    {{ range site.Taxonomies.tags.ByCount }}
+      <a class="chip{{ if eq .Page.Title $.Title }} on{{ end }}" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <em>{{ .Count }}</em></a>
+    {{ end }}
   {{ end }}
 </div>
 

@@ -1,0 +1,9 @@
+{{- /* 按板块 key 取元数据：中文名、简介、配色。未在 data/sections.yaml 里定义的 key 原样返回。 */ -}}
+{{- $k := . -}}
+{{- $out := dict "key" $k "name" $k "desc" "" "c" 0 -}}
+{{- range hugo.Data.sections -}}
+  {{- if eq .key $k -}}
+    {{- $out = dict "key" $k "name" (.name | default $k) "desc" (.desc | default "") "c" (int (.c | default 0)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

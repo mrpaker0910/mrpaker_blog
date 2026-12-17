@@ -11,6 +11,9 @@
   <h1>{{ .Title }}</h1>
 
   <div class="a-meta">
+    {{ range .GetTerms "categories" }}
+      <a class="cat-tag" href="{{ .RelPermalink }}">{{ (partial "smeta.html" .Data.Term).name }}</a>
+    {{ end }}
     <span>{{ .Date.Format "2006.01.02" }}</span>
     <span class="cf-dot"></span>
     <span>{{ partial "reading-time.html" . | strings.TrimSpace }}</span>

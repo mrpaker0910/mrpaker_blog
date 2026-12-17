@@ -4,12 +4,16 @@
   </button>
 
   <div class="tb-crumb">
+    {{- $plural := "" -}}
+    {{- if in (slice "taxonomy" "term") .Kind -}}{{- $plural = .Data.Plural -}}{{- end -}}
     {{- if .IsHome -}}
       首页
     {{- else if eq .Kind "section" -}}
       {{ .Title }}
-    {{- else if in (slice "taxonomy" "term") .Kind -}}
-      标签
+    {{- else if eq .Kind "taxonomy" -}}
+      {{ if eq $plural "categories" }}板块{{ else if eq $plural "tags" }}标签{{ else }}{{ .Title }}{{ end }}
+    {{- else if eq .Kind "term" -}}
+      {{ if eq $plural "categories" }}{{ (partial "smeta.html" .Data.Term).name }}{{ else }}{{ .Title }}{{ end }}
     {{- else -}}
       {{ .Title }}
     {{- end -}}

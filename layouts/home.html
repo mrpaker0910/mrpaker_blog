@@ -16,6 +16,20 @@
     <button type="button" id="heroGo">搜索 →</button>
   </div>
 
+{{- $cats := site.Taxonomies.categories -}}
+  {{- with $cats }}
+  <div class="hero-cats">
+    {{ range hugo.Data.sections }}
+      {{ $s := . }}
+      {{ with index $cats $s.key }}
+      <a class="cat-pill" href="{{ .Page.RelPermalink }}">
+        <span class="cp-dot" data-c="{{ $s.c }}"></span>{{ $s.name }}<em>{{ .Count }}</em>
+      </a>
+      {{ end }}
+    {{ end }}
+  </div>
+  {{ end }}
+
   {{ with site.Taxonomies.tags }}
   <div class="hero-tags">
     <span>试试搜索</span>

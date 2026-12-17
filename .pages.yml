@@ -52,7 +52,7 @@ content:
       template: "{year}-{month}-{day}-{primary}.md"
       field: true
     view:
-      fields: [title, date, tags, description]
+      fields: [title, date, categories, tags, description]
       primary: title
     fields:
       - name: title
@@ -77,11 +77,24 @@ content:
         type: text
         description: 一句话简介，列表页和搜索结果会用到，控制在 80 字以内。
 
+      - name: categories
+        label: 板块
+        type: select
+        description: 这篇文章归到哪个板块。板块的名字和简介在 data/sections.yaml 里改。
+        options:
+          multiple: true
+          values:
+            - database
+            - ops
+            - dev
+            - debug
+            - notes
+
       - name: tags
         label: 标签
         type: string
         list: true
-        description: 回车添加一个，例如：技术、工具、随笔、生活。
+        description: 回车添加一个，例如：Kingbase、备份恢复、Linux。
 
       - name: draft
         label: 草稿

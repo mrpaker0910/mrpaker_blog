@@ -54,8 +54,11 @@ summaryLength = 80
   theme = "transparent_dark"
 
 # ---------- 分类 ----------
+# tags 是横切的关键词，categories 是文章所属的板块（每篇只归一个板块）
+# 板块的中文名、简介、配色在 data/sections.yaml 里改，改完这里不用动
 [taxonomies]
   tag = "tags"
+  category = "categories"
 
 # ---------- 正文渲染 ----------
 [markup]
