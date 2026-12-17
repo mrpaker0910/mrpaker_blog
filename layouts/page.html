@@ -1,0 +1,65 @@
+{{ define "main" }}
+{{- $hasToc := false -}}
+{{- with .Fragments.Headings }}{{ $hasToc = true }}{{ end -}}
+{{- $terms := .GetTerms "tags" -}}
+
+<article class="wrap article fade">
+  <div class="article-grid{{ if $hasToc }} has-toc{{ end }}">
+
+    <div class="article-main">
+      <a class="back" href="{{ "/posts/" | relLangURL }}">← 返回文章列表</a>
+
+      <div class="eyebrow">
+        {{ with $terms }}{{ (index . 0).LinkTitle }}{{ else }}{{ .Section }}{{ end }}
+      </div>
+
+      <h1>{{ .Title }}</h1>
+
+      <div class="article-meta">
+        <span>{{ .Date.Format "2006.01.02" }}</span>
+        <span class="dot"></span>
+        <span>{{ partial "reading-time.html" . | strings.TrimSpace }}</span>
+        {{ range $terms }}
+          <span class="dot"></span>
+          <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+        {{ end }}
+      </div>
+
+      {{ if $hasToc }}
+      <details class="toc-mobile">
+        <summary>本文目录</summary>
+        <div class="toc">{{ .TableOfContents }}</div>
+      </details>
+      {{ end }}
+
+      <div class="prose">{{ .Content }}</div>
+
+      <div class="endmark">全文完</div>
+
+      <nav class="post-nav">
+        {{ with .PrevInSection }}
+          <a href="{{ .RelPermalink }}">
+            <small>← 更早一篇 · {{ .Date.Format "2006.01.02" }}</small>
+            <strong>{{ .Title }}</strong>
+          </a>
+        {{ else }}<span class="empty"></span>{{ end }}
+
+        {{ with .NextInSection }}
+          <a href="{{ .RelPermalink }}" class="next">
+            <small>更新一篇 · {{ .Date.Format "2006.01.02" }} →</small>
+            <strong>{{ .Title }}</strong>
+          </a>
+        {{ else }}<span class="empty"></span>{{ end }}
+      </nav>
+    </div>
+
+    {{ if $hasToc }}
+    <aside class="article-aside">
+      <p class="toc-title">目录</p>
+      <div class="toc">{{ .TableOfContents }}</div>
+    </aside>
+    {{ end }}
+
+  </div>
+</article>
+{{ end }}

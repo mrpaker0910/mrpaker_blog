@@ -1,0 +1,5 @@
+{{- /* 阅读时长：中文按字数算，每分钟约 420 字 */ -}}
+{{- $n := strings.RuneCount (plainify .Plain) -}}
+{{- $m := int (math.Ceil (div (float $n) 420)) -}}
+{{- if lt $m 1 }}{{ $m = 1 }}{{ end -}}
+{{ $m }} 分钟

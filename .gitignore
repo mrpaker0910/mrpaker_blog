@@ -1,0 +1,14 @@
+# 构建产物，不需要进仓库
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# 编辑器与系统垃圾
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# 本地预览截图
+/preview/

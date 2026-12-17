@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="wrap about-hero fade">
+  <div class="avatar">{{ site.Params.avatarText | default "我" }}</div>
+  <div>
+    <h1>{{ site.Params.author }}</h1>
+    <p>{{ with site.Params.location }}在{{ . }}{{ end }}{{ with site.Params.role }} · {{ . }}{{ end }}</p>
+  </div>
+</section>
+
+<section class="wrap about-body fade">
+  <div class="prose">{{ .Content }}</div>
+</section>
+{{ end }}

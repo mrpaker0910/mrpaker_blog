@@ -1,0 +1,71 @@
+{{ define "main" }}
+
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $first := false }}{{ if $posts }}{{ $first = index $posts 0 }}{{ end -}}
+{{- $recent := $posts -}}
+{{- if $first }}{{ $recent = after 1 $posts }}{{ end -}}
+{{- $recent = first (site.Params.home.recentCount | default 3) $recent -}}
+{{- $heroL1 := site.Params.heroLine1 | default "记录那些" -}}
+{{- $heroL2 := site.Params.heroLine2 | default "值得写下来的" -}}
+{{- $heroEm := site.Params.heroAccent | default "东西" -}}
+
+<section class="wrap hero fade">
+  <div class="eyebrow">Personal Blog · 个人博客</div>
+  <h1>{{ $heroL1 }}<br>{{ $heroL2 }}<em>{{ $heroEm }}</em>。</h1>
+  <p class="lede">{{ site.Params.description }}</p>
+  <div class="hero-meta">
+    <span><b>{{ len $posts }}</b> 篇文章</span>
+    <span><b>{{ len site.Taxonomies.tags }}</b> 个标签</span>
+    {{ with $first }}<span>最近更新 <b>{{ .Date.Format "2006.01.02" }}</b></span>{{ end }}
+  </div>
+</section>
+
+{{ with $first }}
+<section class="wrap section" style="padding-top:8px">
+  <div class="section-head">
+    <h2>最新一篇</h2>
+    <a class="more" href="{{ "/posts/" | relLangURL }}">全部文章 →</a>
+  </div>
+  <a class="featured" href="{{ .RelPermalink }}">
+    <div class="featured-body">
+      <div class="eyebrow">
+        {{ with .Params.tags }}{{ index . 0 }} · {{ end }}{{ partial "reading-time.html" . | strings.TrimSpace }}
+      </div>
+      <h3>{{ .Title }}</h3>
+      <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 110 }}{{ end }}</p>
+      <div class="featured-foot">
+        <span>{{ .Date.Format "2006.01.02" }}</span>
+        <span>阅读全文 →</span>
+      </div>
+    </div>
+  </a>
+</section>
+{{ end }}
+
+{{ with $recent }}
+<section class="wrap section" style="padding-top:16px">
+  <div class="section-head">
+    <h2>最近更新</h2>
+    <a class="more" href="{{ "/posts/" | relLangURL }}">查看全部 →</a>
+  </div>
+  <div class="post-list">
+    {{ range . }}{{ partial "post-item.html" . }}{{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ with site.Taxonomies.tags }}
+<section class="wrap section" style="padding-top:8px">
+  <div class="section-head">
+    <h2>按标签逛逛</h2>
+    <a class="more" href="{{ "/tags/" | relLangURL }}">全部标签 →</a>
+  </div>
+  <div class="chips">
+    {{ range first 8 .ByCount }}
+      <a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <em>{{ .Count }}</em></a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ end }}

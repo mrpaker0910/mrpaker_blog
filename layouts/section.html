@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{- $pages := .Pages -}}
+<section class="wrap page-head fade">
+  <div class="eyebrow">Archive · 文章</div>
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}
+    <div class="lead">{{ . }}</div>
+  {{ else }}
+    <p>共 {{ len $pages }} 篇，按时间倒序排列。</p>
+  {{ end }}
+</section>
+
+<section class="wrap section" style="padding-top:8px">
+  {{ with site.Taxonomies.tags }}
+  <div class="chips">
+    <a class="chip on" href="{{ "/posts/" | relLangURL }}">全部</a>
+    {{ range .ByCount }}
+      <a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <em>{{ .Count }}</em></a>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  <div class="post-list">
+    {{ range .Paginator.Pages }}{{ partial "post-item.html" . }}{{ end }}
+  </div>
+
+  {{ partial "pagination.html" . }}
+</section>
+{{ end }}

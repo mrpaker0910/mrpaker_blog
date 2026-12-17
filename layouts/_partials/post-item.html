@@ -1,0 +1,10 @@
+{{- /* 列表里的一行文章：日期 / 标题+摘要 / 标签 */ -}}
+{{- $p := . -}}
+<a class="post-item" href="{{ $p.RelPermalink }}">
+  <span class="post-date">{{ $p.Date.Format "2006.01.02" }}</span>
+  <div>
+    <h3>{{ $p.Title }}</h3>
+    <p>{{ with $p.Description }}{{ . }}{{ else }}{{ $p.Summary | plainify | truncate 90 }}{{ end }}</p>
+  </div>
+  {{ with $p.Params.tags }}<span class="post-tag">{{ index . 0 }}</span>{{ end }}
+</a>

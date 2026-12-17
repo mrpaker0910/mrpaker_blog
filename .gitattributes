@@ -1,0 +1,5 @@
+# 统一用 LF，Windows 上也不会出现整文件差异
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
