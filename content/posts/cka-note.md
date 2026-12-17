@@ -4,7 +4,7 @@ date = 2026-12-17T16:00:00+08:00
 slug = "cka-note"
 description = "Kubernetes 1.27 全套 CKA 学习笔记，24 章：容器与 Docker 基础、K8s 架构、Deployment、Pod、Service、存储、调度、RBAC、日志与监控，附常用命令速查。"
 categories = ["ops"]
-tags = ["Kubernetes", "CKA", "容器", "云原生"]
+tags = ["K8s", "docker"]
 draft = false
 +++
 
