@@ -1,5 +1,5 @@
-{{- /* 阅读时长：中文按字数算，每分钟约 420 字 */ -}}
+{{- /* 阅读时长：中文按字数算，每分钟约 420 字；超过 90 分钟按小时说 */ -}}
 {{- $n := strings.RuneCount (plainify .Plain) -}}
 {{- $m := int (math.Ceil (div (float $n) 420)) -}}
 {{- if lt $m 1 }}{{ $m = 1 }}{{ end -}}
-{{ $m }} 分钟
+{{- if ge $m 90 }}{{ printf "约 %d 小时" (int (math.Round (div (float $m) 60))) }}{{ else }}{{ $m }} 分钟{{ end }}

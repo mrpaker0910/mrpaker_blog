@@ -612,7 +612,16 @@ body.sb-collapsed .main { margin-left: 72px; }
 .article-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 46px; }
 .article-grid.has-toc { grid-template-columns: minmax(0, 1fr) 196px; }
 
-.a-aside { position: sticky; top: 82px; align-self: start; }
+.a-aside {
+  position: sticky; top: 82px; align-self: start;
+  max-height: calc(100vh - 110px); overflow-y: auto;
+  padding-right: 4px;
+}
+.a-aside::-webkit-scrollbar { width: 4px; }
+.a-aside::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 2px; }
+/* 长文只列二级标题时的目录 */
+.toc-lite ul { border-left: 1px solid var(--line); }
+.toc-lite li { line-height: 1.55; }
 .toc-title {
   margin: 0 0 10px; font-size: 11px; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--muted);

@@ -1,6 +1,12 @@
 {{ define "main" }}
-{{- $toc := .Fragments.Headings -}}
+{{- $tocRaw := .Fragments.Headings -}}
+{{- /* Fragments.Headings 只有一层虚拟根节点，真正的章节在它的 Headings 里 */ -}}
+{{- $toc := $tocRaw -}}
+{{- if eq (len $tocRaw) 1 -}}{{- $toc = (index $tocRaw 0).Headings -}}{{- end -}}
 {{- $terms := .GetTerms "tags" -}}
+{{- /* 目录条目太多（长笔记）时只列一级标题，否则用完整目录 */ -}}
+{{- $tocHTML := .TableOfContents -}}
+{{- $tocLite := gt (strings.Count "<li>" $tocHTML) 40 -}}
 
 <article class="article">
   <a class="back" href="{{ "posts/" | relURL }}">
@@ -23,7 +29,7 @@
   {{ with $toc }}
   <details class="toc-m">
     <summary>本文目录</summary>
-    <div class="toc">{{ $.TableOfContents }}</div>
+    {{ if $tocLite }}<div class="toc toc-lite"><ul>{{ range $toc }}<li><a href="#{{ .ID }}">{{ .Title }}</a></li>{{ end }}</ul></div>{{ else }}{{ $tocHTML }}{{ end }}
   </details>
   {{ end }}
 
@@ -32,7 +38,7 @@
     {{ if $toc }}
     <aside class="a-aside">
       <p class="toc-title">目录</p>
-      <div class="toc">{{ .TableOfContents }}</div>
+      {{ if $tocLite }}<div class="toc toc-lite"><ul>{{ range $toc }}<li><a href="#{{ .ID }}">{{ .Title }}</a></li>{{ end }}</ul></div>{{ else }}{{ $tocHTML }}{{ end }}
     </aside>
     {{ end }}
   </div>
