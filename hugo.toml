@@ -31,7 +31,7 @@ summaryLength = 80
   # 侧栏/头像里的那个字
   avatarText = "石"
   since = 2026
-  email = "hi@example.com"
+  email = "mrpaker980910@gmail.com"
 
   # 首页大标题与副标题（content/_index.md 里可以覆盖）
   heroTitle = "今天想读点什么？"
@@ -39,7 +39,7 @@ summaryLength = 80
   searchPlaceholder = "搜索文章、主题或关键词"
 
   # 留空则不显示对应链接
-  github = ""
+  github = "https://github.com/mrpaker0910"
   twitter = ""
 
 # ---------- 分类 ----------
