@@ -7,10 +7,30 @@
   var root = document.documentElement;
   var body = document.body;
 
-  /* ---------- 主题 ---------- */
-  var saved = null;
-  try { saved = localStorage.getItem('blog-theme'); } catch (e) {}
-  root.setAttribute('data-theme', saved || 'dark');
+  /* ---------- 显示设置（主题 / 字号 / 宽度 / 字体 / 进度条 / 换行） ---------- */
+  var SET = {
+    theme: 'blog-theme',
+    fs: 'blog-fs',
+    rw: 'blog-rw',
+    font: 'blog-font',
+    progress: 'blog-progress',
+    wrap: 'blog-wrap'
+  };
+  var DEFAULTS = { theme: 'dark', fs: 'm', rw: 'm', font: 'sans', progress: 'on', wrap: 'off' };
+
+  function pref(key) {
+    try { return localStorage.getItem(SET[key]) || DEFAULTS[key]; } catch (e) { return DEFAULTS[key]; }
+  }
+  function savePref(key, val) {
+    try { localStorage.setItem(SET[key], val); } catch (e) {}
+  }
+  /* auto 跟随系统，其余按值 */
+  function resolvedTheme(t) {
+    if (t === 'auto') {
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    return t === 'light' ? 'light' : 'dark';
+  }
 
   /* 评论框跟着站点主题走（giscus 在 iframe 里，只能 postMessage） */
   function syncGiscus(t) {
@@ -22,15 +42,94 @@
     );
   }
 
+  function applyTheme() {
+    var t = resolvedTheme(pref('theme'));
+    root.setAttribute('data-theme', t);
+    syncGiscus(t);
+  }
+
+  function applyAll() {
+    applyTheme();
+    root.setAttribute('data-fs', pref('fs'));
+    root.setAttribute('data-rw', pref('rw'));
+    root.setAttribute('data-font', pref('font'));
+    root.setAttribute('data-progress', pref('progress'));
+    root.setAttribute('data-wrap', pref('wrap'));
+  }
+  applyAll();
+
+  /* 系统主题变了，只有 auto 模式跟着变 */
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onMq = function () { if (pref('theme') === 'auto') { applyTheme(); syncSeg(); } };
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+    else if (mq.addListener) mq.addListener(onMq);
+  }
+
   var themeBtn = $('#themeBtn');
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('blog-theme', next); } catch (e) {}
-      syncGiscus(next);
+      savePref('theme', resolvedTheme(pref('theme')) === 'dark' ? 'light' : 'dark');
+      applyAll();
+      syncSeg();
     });
   }
+
+  /* ---------- 设置面板 ---------- */
+  var setLayer = $('#setLayer');
+  var setBtn = $('#setBtn');
+  var setClose = $('#setClose');
+  var segs = $$('.seg');
+
+  function syncSeg() {
+    segs.forEach(function (seg) {
+      var key = seg.getAttribute('data-key');
+      var v = pref(key);
+      $$('button', seg).forEach(function (b) {
+        b.classList.toggle('on', b.getAttribute('data-val') === v);
+      });
+    });
+  }
+
+  segs.forEach(function (seg) {
+    var key = seg.getAttribute('data-key');
+    seg.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-val]') : null;
+      if (!b) return;
+      savePref(key, b.getAttribute('data-val'));
+      applyAll();
+      syncSeg();
+    });
+  });
+
+  function openSet() {
+    if (!setLayer) return;
+    setLayer.hidden = false;
+    body.classList.add('set-open');
+    syncSeg();
+  }
+  function closeSet() {
+    if (!setLayer) return;
+    setLayer.hidden = true;
+    body.classList.remove('set-open');
+  }
+
+  if (setBtn) setBtn.addEventListener('click', openSet);
+  if (setClose) setClose.addEventListener('click', closeSet);
+  if (setLayer) setLayer.addEventListener('click', function (e) { if (e.target === setLayer) closeSet(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && setLayer && !setLayer.hidden) closeSet();
+  });
+
+  var setReset = $('#setReset');
+  if (setReset) {
+    setReset.addEventListener('click', function () {
+      Object.keys(SET).forEach(function (k) { try { localStorage.removeItem(SET[k]); } catch (e) {} });
+      applyAll();
+      syncSeg();
+    });
+  }
+  syncSeg();
 
   /* ---------- 侧栏 ---------- */
   try {

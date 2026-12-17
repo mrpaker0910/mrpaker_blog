@@ -173,6 +173,31 @@ description = "……"
 卡片没有封面时用的 6 套渐变色板在「封面色板」那段（`.card-cover[data-c="0"]` 到 `data-c="5"`），按文章顺序轮着取。
 CSS 会被 Hugo 压缩并加上指纹（防止浏览器读到旧缓存），不用手动处理。
 
+### 读者能自己调的显示设置
+
+顶栏最右边有个齿轮按钮，打开是一个设置面板，六项都即时生效：
+
+| 设置项 | 可选值 | 存到 `<html>` 的属性 |
+| --- | --- | --- |
+| 外观 | 跟随系统 / 深色 / 浅色 | `data-theme` |
+| 正文字号 | 小 14.5 / 标准 15.5 / 大 17.5 | `data-fs` |
+| 阅读宽度 | 窄 600 / 标准 720 / 宽 900 | `data-rw` |
+| 正文字体 | 黑体 / 宋体 | `data-font` |
+| 阅读进度条 | 显示 / 隐藏 | `data-progress` |
+| 代码自动换行 | 关闭 / 开启 | `data-wrap` |
+
+这些选择只存在访客自己浏览器的 `localStorage` 里（键名 `blog-theme`、`blog-fs`、`blog-rw`、`blog-font`、`blog-progress`、`blog-wrap`），换设备不同步，也不会影响别人看到的默认样子。`layouts/_partials/head.html` 里有一小段内联脚本，在页面渲染前就把这些属性设好，所以刷新时不会先闪一下深色再变浅色。
+
+想加一个自己的设置项，四处一起改：
+
+1. `layouts/_partials/settings.html` 里照着现有 `.set-row` 复制一行，改 `data-key` 和按钮的 `data-val`；
+2. `assets/js/main.js` 顶部的 `SET` 和 `DEFAULTS` 各加一个键；
+3. `assets/js/main.js` 的 `applyAll()` 里加一行 `root.setAttribute(...)`；
+4. `assets/css/main.css` 里用 `html[data-你的键="值"]` 写对应样式；
+5. 顺手在 `head.html` 那段内联脚本里补一行，避免刷新闪动。
+
+前四项不做第五项也能用，只是首次渲染时会有一次闪动。
+
 ---
 
 ## 六、部署上线

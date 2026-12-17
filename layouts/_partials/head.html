@@ -22,9 +22,18 @@
 {{- /* 图标：一个圆点，不额外放文件 */ -}}
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23faf8f4'/><circle cx='50' cy='50' r='24' fill='%23a8422b'/></svg>">
 
-{{- /* 先定主题再渲染，避免白屏闪一下；默认深色 */ -}}
+{{- /* 先定主题和显示偏好再渲染，避免闪一下 */ -}}
 <script>
-(function(){try{var t=localStorage.getItem('blog-theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+(function(){try{var d=document.documentElement,m=localStorage;
+var t=m.getItem('blog-theme')||'dark';
+if(t==='auto'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+d.setAttribute('data-theme',t);
+d.setAttribute('data-fs',m.getItem('blog-fs')||'m');
+d.setAttribute('data-rw',m.getItem('blog-rw')||'m');
+d.setAttribute('data-font',m.getItem('blog-font')||'sans');
+d.setAttribute('data-progress',m.getItem('blog-progress')||'on');
+d.setAttribute('data-wrap',m.getItem('blog-wrap')||'off');
+}catch(e){}})();
 </script>
 
 {{- with .OutputFormats.Get "rss" }}
