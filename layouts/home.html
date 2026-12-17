@@ -4,15 +4,16 @@
 {{- $first := false }}{{ if $posts }}{{ $first = index $posts 0 }}{{ end -}}
 {{- $recent := $posts -}}
 {{- if $first }}{{ $recent = after 1 $posts }}{{ end -}}
-{{- $recent = first (site.Params.home.recentCount | default 3) $recent -}}
-{{- $heroL1 := site.Params.heroLine1 | default "记录那些" -}}
-{{- $heroL2 := site.Params.heroLine2 | default "值得写下来的" -}}
-{{- $heroEm := site.Params.heroAccent | default "东西" -}}
+{{- /* 首页文案优先读 content/_index.md 的 front matter，其次回退到 hugo.toml 的 params */ -}}
+{{- $recent = first (.Params.recentCount | default site.Params.home.recentCount | default 3) $recent -}}
+{{- $heroL1 := .Params.heroLine1 | default site.Params.heroLine1 | default "记录那些" -}}
+{{- $heroL2 := .Params.heroLine2 | default site.Params.heroLine2 | default "值得写下来的" -}}
+{{- $heroEm := .Params.heroAccent | default site.Params.heroAccent | default "东西" -}}
 
 <section class="wrap hero fade">
   <div class="eyebrow">Personal Blog · 个人博客</div>
   <h1>{{ $heroL1 }}<br>{{ $heroL2 }}<em>{{ $heroEm }}</em>。</h1>
-  <p class="lede">{{ site.Params.description }}</p>
+  <p class="lede">{{ .Params.description | default site.Params.description }}</p>
   <div class="hero-meta">
     <span><b>{{ len $posts }}</b> 篇文章</span>
     <span><b>{{ len site.Taxonomies.tags }}</b> 个标签</span>

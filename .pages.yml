@@ -19,6 +19,37 @@ settings:
     identity: user
 
 content:
+  # ---------- 首页 ----------
+  - name: home
+    label: 首页
+    type: file
+    path: content/_index.md
+    format: toml-frontmatter
+    fields:
+      - name: heroLine1
+        label: 大标题第一行
+        type: string
+
+      - name: heroLine2
+        label: 大标题第二行
+        type: string
+
+      - name: heroAccent
+        label: 大标题第三行
+        type: string
+        description: 这几个字用强调色（红）显示，后面会自动补一个句号。
+
+      - name: description
+        label: 副标题
+        type: text
+        description: 大标题下面那一行小字，同时作为首页的搜索引擎描述。
+
+      - name: recentCount
+        label: 最近更新条数
+        type: number
+        default: 3
+        description: 「最近更新」列表显示几篇，不含上面置顶的最新一篇。
+
   # ---------- 文章 ----------
   - name: posts
     label: 文章
