@@ -1,0 +1,95 @@
+# ----------------------------------------------------------------------
+# Pages CMS 配置
+# 作用：在浏览器里填表写文章，保存即提交到本仓库，触发 Actions 重新构建。
+# 入口：https://app.pagescms.org （用 GitHub 登录，选中 mrpaker_blog 仓库）
+# 说明：这个文件只决定"哪些内容能被编辑"，不参与 Hugo 构建。
+# ----------------------------------------------------------------------
+
+media:
+  # 图片存到仓库的 static/images，正文里引用时写成 /images/xxx.jpg
+  input: static/images
+  output: /images
+
+settings:
+  content:
+    # 表单没描述的 front matter 键（比如 about.md 的 type）保存时原样保留，不被清掉
+    merge: true
+  commit:
+    # 提交记录显示编辑者本人，而不是应用账号
+    identity: user
+
+content:
+  # ---------- 文章 ----------
+  - name: posts
+    label: 文章
+    type: collection
+    path: content/posts
+    # 关键：文章用的是 TOML 前置参数（+++），不写这行会按 YAML（---）读写
+    format: toml-frontmatter
+    filename:
+      template: "{year}-{month}-{day}-{primary}.md"
+      field: true
+    view:
+      fields: [title, date, tags, description]
+      primary: title
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+
+      - name: date
+        label: 发布时间
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+
+      - name: slug
+        label: 网址短名
+        type: string
+        description: 英文短词，决定链接形如 /posts/hello-blog/。留空则用文件名。
+
+      - name: description
+        label: 摘要
+        type: text
+        description: 一句话简介，列表页和搜索结果会用到，控制在 80 字以内。
+
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+        description: 回车添加一个，例如：技术、工具、随笔、生活。
+
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: false
+        description: 勾选后只留在仓库里，不会发布到线上。
+
+      - name: body
+        label: 正文
+        type: rich-text
+        options:
+          preserve: [hugo-shortcodes]
+
+  # ---------- 关于页 ----------
+  - name: about
+    label: 关于页
+    type: file
+    path: content/about.md
+    format: toml-frontmatter
+    fields:
+      - name: title
+        label: 标题
+        type: string
+
+      - name: description
+        label: 描述
+        type: string
+
+      - name: body
+        label: 正文
+        type: rich-text
+        options:
+          preserve: [hugo-shortcodes]

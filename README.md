@@ -73,6 +73,34 @@ description = ""
 
 写完了把 `draft` 改成 `false`，或者直接删掉这一行。
 
+### 不想开终端：在浏览器里写
+
+仓库根目录有个 `.pages.yml`，配好了 [Pages CMS](https://app.pagescms.org)——一个只读写 GitHub 仓库的在线编辑器，不用服务器、不用数据库，保存就是一次提交。
+
+第一次用：
+
+1. 打开 <https://app.pagescms.org>，用 GitHub 账号登录。
+2. 按提示安装 GitHub App，仓库权限**只勾 `mrpaker_blog` 这一个**。
+3. 在项目列表里打开 `mrpaker_blog`。
+
+之后就有三个入口：
+
+| 入口 | 能改什么 |
+| --- | --- |
+| 文章 | 新建/编辑 `content/posts/*.md`，带标题、时间、摘要、标签、草稿开关 |
+| 关于页 | `content/about.md` |
+| Media | 上传图片到 `static/images/` |
+
+点 **Save** 后会提交到 `main`，Actions 自动构建，一分钟左右线上就更新。手机浏览器也能用。
+
+几个约定：
+
+- 文章的 front matter 是 **TOML**（`+++` 包裹），不是 YAML。`.pages.yml` 里已经用 `format: toml-frontmatter` 声明过，正常填表不用管，但**不要手动把 `+++` 改成 `---`**（Hugo 两种都认，混用容易看花眼）。
+- 「网址短名」决定文章链接：填 `hello-blog` 就是 `/posts/hello-blog/`；留空则用文件名。中文标题生成的中文文件名会让网址变成一长串 `%E4%B8...`，介意就填个英文短名。
+- 插图直接在正文里上传，会存到 `static/images/`，写进正文的路径是 `/images/xxx.jpg`；`layouts/_default/_markup/render-image.html` 会自动补上 `/mrpaker_blog/` 前缀，所以子路径部署也不会 404。
+- 编辑已有文章时，**「发布时间」是日期选择器**，改之前先确认时间没被改成今天。
+- `.pages.yml` 不要随手改，改错了整站编辑界面会打不开。
+
 ---
 
 ## 三、放图片

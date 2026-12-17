@@ -1,0 +1,11 @@
+{{- /*
+  图片路径修正。
+  Markdown 里写 /images/a.jpg 时，站点部署在子路径（/mrpaker_blog/）下会 404。
+  这里把开头的斜杠去掉再交给 relURL，让它自动补上子路径前缀。
+  外链（http/https 开头）和相对路径原样输出。
+*/ -}}
+{{- $dest := .Destination -}}
+{{- if hasPrefix $dest "/" -}}
+  {{- $dest = strings.TrimPrefix "/" $dest | relURL -}}
+{{- end -}}
+<img src="{{ $dest }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
